@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Subnetting — Simple</title>
+  <meta name="description" content="Calculadora de subnetting: máscara, subredes, hosts útiles y primeras 14 IPs." />
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <h1>Calculadora de Subnetting</h1>
+    <p class="lead">
+      Introduce una red base (ej.: <code>192.168.14.0/24</code>) y la cantidad de hosts por subred.
+    </p>
+
+    <div class="card">
+      <div class="grid">
+
+        <div>
+          <label>Red base (ej. 192.168.14.0/24)</label>
+          <input id="network" type="text" value="192.168.14.0/24">
+
+          <label>Hosts requeridos por subred</label>
+          <input id="hosts" type="number" value="50">
+
+          <label>(Opcional) Cantidad de subredes</label>
+          <input id="requested_subnets" type="number">
+
+          <div class="buttons">
+            <button class="btn" onclick="calculate()">Calcular</button>
+            <button class="btn secondary" onclick="resetForm()">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="result">
+          <div><strong>Máscara:</strong> <span id="out_mask">-</span></div>
+          <div><strong>Hosts útiles:</strong> <span id="out_hosts">-</span></div>
+          <div><strong>Bits host:</strong> <span id="out_bits">-</span></div>
+          <div><strong>Subredes:</strong> <span id="out_subnets">-</span></div>
+          <div><strong>Mensaje:</strong> <span id="out_msg">-</span></div>
+        </div>
+
+      </div>
+
+      <div id="subnetList"></div>
+    </div>
+  </div>
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>
